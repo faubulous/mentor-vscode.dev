@@ -15,7 +15,8 @@ description: The developer friendly IDE for RDF knowledge graph projects.
 - Fixed the red background of invalid text fields in the Mentor settings and the SPARQL results toolbar cutting into their rounded corners
 - Language tags are stored in lower case, as RDF/JS requires, while *Sort Document* and *Inline Blank Nodes* keep the spelling a document uses, e.g. `@en-US`. RDF 1.2 literals with a base direction, e.g. `"text"@ar--rtl`, are read with their direction
 - Editing a document above an anonymous blank node no longer removes and re-adds the blank node's triples, as anonymous blank nodes keep their identifiers when other parts of the file change
-- Updated mentor-rdf to 2.7.0, mentor-rdf-parsers to 2.7.0 and mentor-rdf-serializers to 1.12.0
+- Fixed the OWL reasoner inferring a class to be a sub class of every anonymous union it is a member of. A member of a union is a sub class of it by the union's definition, so the inference added nothing, but ontologies such as BFO repeat the same union as a new blank node in each restriction that uses it, which gave a class one inferred super class per copy: 11 for BFO's *process*. A named class that is equivalent to an anonymous union is still inferred to be a super class of the union's members
+- Updated mentor-rdf to 2.8.1, mentor-rdf-parsers to 2.7.0 and mentor-rdf-serializers to 1.12.0
 
 Thank you, [@doga](https://github.com/doga), for reporting the broken highlighting of triple-quoted literals, and [@cbnsndwch](https://github.com/cbnsndwch), for reporting the SPARQL number bug with a precise diagnosis of its cause. Reports like these make Mentor better for everyone. Keep them coming!
 
